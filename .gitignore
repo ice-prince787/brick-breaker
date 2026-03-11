@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Game settings (personal, auto-generated)
+settings.json
+
+# MediaPipe model (large binary, auto-downloaded on first run)
+hand_landmarker.task
+
+# Assets — add your own (not tracked to keep repo small)
+*.mp3
+*.mp4
+*.jpg
+*.jpeg
+*.png
+*.ico
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
