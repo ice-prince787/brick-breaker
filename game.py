@@ -43,9 +43,19 @@ def run_game(level=1):
     base_ball_speed = (ball.vx ** 2 + ball.vy ** 2) ** 0.5
     fireball_active = False
 
+    # Level background image — falls back to black if file missing
+    try:
+        _bg = pygame.image.load(f"level{level}back.png")
+        level_bg = pygame.transform.scale(_bg, (sm.WIDTH, sm.HEIGHT))
+    except Exception:
+        level_bg = None
+
     # Persistent surface for motion blur — retains previous frames faded
     blur_surf = pygame.Surface((sm.WIDTH, sm.HEIGHT))
-    blur_surf.fill((0, 0, 0))
+    if level_bg:
+        blur_surf.blit(level_bg, (0, 0))
+    else:
+        blur_surf.fill((0, 0, 0))
 
     # ── Hand tracker ─────────────────────────────────────────────────
     tracker = HandTracker()
@@ -166,7 +176,7 @@ def run_game(level=1):
         if hit_bricks:
             for brick in hit_bricks:
                 # 20% chance to drop a powerup from any brick
-                if random.random() < 0.05:
+                if random.random() < 0.03:
                     kind = random.choice(POWERUP_TYPES)
                     powerups.add(Powerup(brick.rect.centerx, brick.rect.centery, kind))
 
@@ -282,13 +292,15 @@ def run_game(level=1):
 
         # ── Draw ─────────────────────────────────────────────────────
         if sm.motion_blur_enabled:
-            # Fade the persistent surface toward black each frame — creates trail
             fade = pygame.Surface((sm.WIDTH, sm.HEIGHT), pygame.SRCALPHA)
-            fade.fill((0, 0, 0, 60))          # lower = longer trail, higher = shorter
+            fade.fill((0, 0, 0, 60))
             blur_surf.blit(fade, (0, 0))
             sm.screen.blit(blur_surf, (0, 0))
         else:
-            sm.screen.fill((0, 0, 0))
+            if level_bg:
+                sm.screen.blit(level_bg, (0, 0))
+            else:
+                sm.screen.fill((0, 0, 0))
 
         bricks.draw(sm.screen)
         powerups.draw(sm.screen)
